@@ -605,19 +605,15 @@ async fn verified_file_size(path: &Path, expected: Hash) -> Option<u64> {
 }
 
 fn is_plain_file(metadata: &std::fs::Metadata) -> bool {
-    if !metadata.file_type().is_file() || metadata.file_type().is_symlink() {
-        return false;
-    }
     #[cfg(windows)]
-    {
+    let reparse_attribute = {
         use std::os::windows::fs::MetadataExt;
         const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
-        metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT == 0
-    }
+        metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
+    };
     #[cfg(not(windows))]
-    {
-        true
-    }
+    let reparse_attribute = false;
+    metadata.file_type().is_file() && !metadata.file_type().is_symlink() && !reparse_attribute
 }
 
 /// Name prefix of the private folders exports stage into before publishing.
@@ -1059,19 +1055,15 @@ fn prepare_staging_file_target(
 }
 
 fn is_plain_directory(metadata: &std::fs::Metadata) -> bool {
-    if !metadata.file_type().is_dir() || metadata.file_type().is_symlink() {
-        return false;
-    }
     #[cfg(windows)]
-    {
+    let reparse_attribute = {
         use std::os::windows::fs::MetadataExt;
         const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
-        metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT == 0
-    }
+        metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
+    };
     #[cfg(not(windows))]
-    {
-        true
-    }
+    let reparse_attribute = false;
+    metadata.file_type().is_dir() && !metadata.file_type().is_symlink() && !reparse_attribute
 }
 
 fn unsafe_collection_destination_error() -> LightningP2PError {
