@@ -329,19 +329,15 @@ fn ensure_share_scan_active(cancelled: &AtomicBool) -> crate::error::Result<()> 
 }
 
 fn is_reparse_point(metadata: &fs::Metadata) -> bool {
-    if metadata.file_type().is_symlink() {
-        return true;
-    }
     #[cfg(windows)]
-    {
+    let reparse_attribute = {
         use std::os::windows::fs::MetadataExt;
         const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
         metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
-    }
+    };
     #[cfg(not(windows))]
-    {
-        false
-    }
+    let reparse_attribute = false;
+    metadata.file_type().is_symlink() || reparse_attribute
 }
 
 #[cfg(test)]
