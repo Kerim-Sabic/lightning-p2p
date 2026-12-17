@@ -51,8 +51,8 @@ importers:
         specifier: ^1.22.0
         version: 1.22.0(react@19.2.7)
       nostr-tools:
-        specifier: 2.24.1
-        version: 2.24.1(typescript@6.0.3)
+        specifier: 2.26.1
+        version: 2.26.1(nostr-wasm@0.1.0)(typescript@6.0.3)
       pako:
         specifier: 2.1.0
         version: 2.1.0
@@ -976,11 +976,14 @@ packages:
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
 
-  nostr-tools@2.24.1:
-    resolution: {integrity: sha512-KdrKjC74n/rr6J3eCSfZj8dcbZFvolHYe4S22SefNZ5YWbhHiB0KL/mmJjEZ0u6B9mZK0YcQtl+WQ46KzwapeQ==}
+  nostr-tools@2.26.1:
+    resolution: {integrity: sha512-PMsQ80lMeLhb9t6GiCWG0YkwaOy0GiLZI7Ag1BalG0SqU9g/sqxwvBrnZZpnCEVK7WDcc6rVYV5GmPDeg+g8yA==}
     peerDependencies:
+      nostr-wasm: 0.1.0
       typescript: '>=5.0.0'
     peerDependenciesMeta:
+      nostr-wasm:
+        optional: true
       typescript:
         optional: true
 
@@ -2019,7 +2022,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  nostr-tools@2.24.1(typescript@6.0.3):
+  nostr-tools@2.26.1(nostr-wasm@0.1.0)(typescript@6.0.3):
     dependencies:
       '@noble/ciphers': 2.1.1
       '@noble/curves': 2.0.1
@@ -2027,11 +2030,12 @@ snapshots:
       '@scure/base': 2.0.0
       '@scure/bip32': 2.0.1
       '@scure/bip39': 2.0.1
-      nostr-wasm: 0.1.0
     optionalDependencies:
+      nostr-wasm: 0.1.0
       typescript: 6.0.3
 
-  nostr-wasm@0.1.0: {}
+  nostr-wasm@0.1.0:
+    optional: true
 
   obug@2.1.1: {}
 
